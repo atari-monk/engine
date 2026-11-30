@@ -10,3 +10,5 @@
 - [circle](module/circle.md)
 - [keyboard-input](module/keyboard-input.md)
 - [player](module/player.md)
+- [image-loader](module/image-loader.md)
+- [sprite-animation](module/sprite-animation.md)

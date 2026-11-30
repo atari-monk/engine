@@ -58,3 +58,23 @@ export {
   updateShapePlayer,
   renderShapePlayer,
 } from "./game-object/shape-player";
+
+export type { SpriteFrame, SpriteAnimation } from "./image-loader";
+
+export {
+  loadImage,
+  createSpriteFrame,
+  loadSpriteAnimation,
+} from "./image-loader";
+
+export type { SpriteAnimator } from "./game-object/sprite-animator";
+
+export {
+  createSpriteAnimator,
+  playSpriteAnimation,
+  pauseSpriteAnimation,
+  resetSpriteAnimation,
+  updateSpriteAnimation,
+  getCurrentSpriteFrame,
+  renderSpriteAnimation,
+} from "./game-object/sprite-animator";

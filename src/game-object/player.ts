@@ -4,6 +4,8 @@ import { Vector2D, vector2D } from "../math/vector2d";
 export interface PlayerObject {
   position: Vector2D;
   rotation: number;
+  flipX: boolean;
+  walking: boolean;
   velocity: Vector2D;
   size: Vector2D;
   speed: number;
@@ -17,6 +19,8 @@ export function createPlayerObject(
   return {
     position,
     rotation: 0,
+    flipX: false,
+    walking: false,
     velocity: vector2D(0, 0),
     size,
     speed,
@@ -48,12 +52,16 @@ export function updatePlayerObject(
 
   const length = Math.hypot(direction.x, direction.y);
 
-  if (length > 0) {
+  object.walking = length > 0;
+
+  if (object.walking) {
     direction.x /= length;
     direction.y /= length;
 
-    if (length > 0) {
-      object.rotation = Math.atan2(-direction.x, direction.y);
+    object.rotation = Math.atan2(-direction.x, direction.y);
+
+    if (direction.x !== 0) {
+      object.flipX = direction.x < 0;
     }
   }
 
