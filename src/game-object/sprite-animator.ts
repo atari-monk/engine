@@ -1,7 +1,8 @@
 import { SpriteAnimation } from "../image-loader";
 import { Vector2D } from "../math/vector2d";
+import { GameObject } from "./types/game-object";
 
-export interface SpriteAnimator {
+export interface SpriteAnimator extends GameObject {
   animation: SpriteAnimation;
   currentFrame: number;
   elapsedTime: number;
@@ -12,6 +13,7 @@ export interface SpriteAnimator {
 export function createSpriteAnimator(
   animation: SpriteAnimation,
   playing: boolean = true,
+  enabled = true,
 ): SpriteAnimator {
   return {
     animation,
@@ -19,6 +21,7 @@ export function createSpriteAnimator(
     elapsedTime: 0,
     playing,
     finished: false,
+    enabled,
   };
 }
 
@@ -46,6 +49,8 @@ export function updateSpriteAnimation(
   object: SpriteAnimator,
   deltaTime: number,
 ): void {
+  if (object.enabled === false) return;
+
   if (!object.playing || object.finished) {
     return;
   }
@@ -83,6 +88,8 @@ export function renderSpriteAnimation(
   rotation: number = 0,
   flipX: boolean = false,
 ): void {
+  if (object.enabled === false) return;
+
   const frame = getCurrentSpriteFrame(object);
 
   if (!frame) {

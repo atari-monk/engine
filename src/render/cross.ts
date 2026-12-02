@@ -1,12 +1,15 @@
+import { Stroked } from "../game-object/types/styles";
+import { Cross } from "../math/cross";
 import { Line2D } from "../math/line2d";
 
 export function renderCross(
   ctx: CanvasRenderingContext2D,
-  l1: Line2D,
-  l2: Line2D,
-  color = "yellow",
-  lineWidth = 1,
+  cross: Cross,
+  style: Stroked,
 ): void {
+  const { color, lineWidth } = style;
+  const { l1, l2 } = cross;
+
   ctx.strokeStyle = color;
   ctx.lineWidth = lineWidth;
 

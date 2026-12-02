@@ -21,14 +21,13 @@ export { rect, rectTopLeft } from "./math/rect";
 export { type Circle } from "./math/circle";
 export { circle } from "./math/circle";
 
+export { type Cross } from "./math/cross";
+export { cross } from "./math/cross";
+
 export { type Blink } from "./behavior/blink";
 export { createBlink, updateBlink } from "./behavior/blink";
 
-export type {
-  CrossLines,
-  CrossStyle,
-  CrossObject as Cross,
-} from "./game-object/corss";
+export type { CrossObject } from "./game-object/corss";
 export { createCrossObject, renderCrossObject } from "./game-object/corss";
 
 export type { RectObject } from "./game-object/rect-object";
@@ -40,7 +39,7 @@ export { getGameElements } from "./game-elements";
 export type { PressStartOptions } from "./press-start";
 export { pressStart, removeOverlay } from "./press-start";
 
-export type { CircleStyle, CircleObject } from "./game-object/circle-object";
+export type { CircleObject } from "./game-object/circle-object";
 export {
   createCircleObject,
   renderCircleObject,

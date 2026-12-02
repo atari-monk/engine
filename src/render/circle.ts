@@ -1,13 +1,13 @@
-import { Filled, Stroked } from "../game-object/styles";
 import { Circle } from "../math/circle";
+import { Style } from "../game-object/types/styles";
 
 export function renderCircle(
   ctx: CanvasRenderingContext2D,
   circle: Circle,
-  filled?: Filled,
-  stroked?: Stroked,
+  style: Style = {},
 ): void {
   const { center, radius } = circle;
+  const { filled, stroked } = style;
 
   ctx.beginPath();
   ctx.arc(center.x, center.y, radius, 0, Math.PI * 2);

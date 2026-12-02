@@ -1,42 +1,34 @@
 import { Vector2D, vector2D } from "../math/vector2d";
 import { Rect, rect } from "../math/rect";
-import { Filled, Stroked } from "./styles";
-import { Blink } from "../behavior/blink";
+import { Style } from "./types/styles";
 import { renderRect } from "../render/rect";
+import { GameObject } from "./types/game-object";
 
-export interface RectObject {
+export interface RectObject extends GameObject {
   rect: Rect;
-  style: RectStyle;
-}
-
-export interface RectStyle {
-  filled?: Filled;
-  stroked?: Stroked;
+  style?: Style;
 }
 
 export function createRectObject(
   center: Vector2D = vector2D(0, 0),
   size: Vector2D = vector2D(100, 100),
-  filled?: Filled,
-  stroked?: Stroked,
+  style?: Style,
+  enabled = true,
 ): RectObject {
   return {
     rect: rect(center, size),
-    style: {
-      filled,
-      stroked,
-    },
+    style,
+    enabled,
   };
 }
 
 export function renderRectObject(
   ctx: CanvasRenderingContext2D,
   object: RectObject,
-  blink?: Blink,
 ): void {
-  if (blink?.visible === false) return;
+  if (object.enabled === false) return;
 
   const { rect, style } = object;
 
-  renderRect(ctx, rect, style.filled, style.stroked);
+  renderRect(ctx, rect, style);
 }

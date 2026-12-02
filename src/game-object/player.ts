@@ -1,7 +1,8 @@
 import { KeyboardInput } from "../keyboard-input";
 import { Vector2D, vector2D } from "../math/vector2d";
+import { GameObject } from "./types/game-object";
 
-export interface PlayerObject {
+export interface PlayerObject extends GameObject {
   position: Vector2D;
   rotation: number;
   flipX: boolean;
@@ -15,6 +16,7 @@ export function createPlayerObject(
   position: Vector2D = vector2D(0, 0),
   size: Vector2D = vector2D(25, 12),
   speed = 100,
+  enabled = true,
 ): PlayerObject {
   return {
     position,
@@ -24,6 +26,7 @@ export function createPlayerObject(
     velocity: vector2D(0, 0),
     size,
     speed,
+    enabled,
   };
 }
 
@@ -32,6 +35,8 @@ export function updatePlayerObject(
   keyboard: KeyboardInput,
   deltaTime: number,
 ): void {
+  if (object.enabled === false) return;
+
   const direction = vector2D(0, 0);
 
   if (keyboard.isPressed("ArrowLeft") || keyboard.isPressed("KeyA")) {

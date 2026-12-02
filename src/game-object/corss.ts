@@ -1,22 +1,15 @@
 import { vector2D } from "../math/vector2d";
-import { type Line2D, line2D } from "../math/line2d";
+import { line2D } from "../math/line2d";
 import { Rect } from "../math/rect";
 import { renderCross } from "../render/cross";
+import { Stroked } from "./types/styles";
+import { GameObject } from "./types/game-object";
+import { cross, Cross } from "../math/cross";
 
-export interface CrossLines {
-  l1: Line2D;
-  l2: Line2D;
-}
-
-export interface CrossStyle {
-  lineWidth: number;
-  color: string;
-}
-
-export interface CrossObject {
+export interface CrossObject extends GameObject {
   rect: Rect;
-  lines: CrossLines;
-  style: CrossStyle;
+  cross: Cross;
+  style: Stroked;
 }
 
 export function createCrossObject(
@@ -24,26 +17,30 @@ export function createCrossObject(
     center: vector2D(0, 0),
     size: vector2D(50, 50),
   },
-  style: CrossStyle = { lineWidth: 1, color: "yellow" },
+  style: Stroked = { lineWidth: 1, color: "yellow" },
+  enabled = true,
 ): CrossObject {
   const { center, size } = rect;
-  const lines = {
-    l1: line2D(vector2D(center.x, -size.y / 2), vector2D(center.x, size.y / 2)),
-    l2: line2D(vector2D(-size.x / 2, center.y), vector2D(size.x / 2, center.y)),
-  };
+  const crossData = cross(
+    line2D(vector2D(center.x, -size.y / 2), vector2D(center.x, size.y / 2)),
+    line2D(vector2D(-size.x / 2, center.y), vector2D(size.x / 2, center.y)),
+  );
+
   return {
     rect,
-    lines,
+    cross: crossData,
     style,
+    enabled,
   };
 }
 
 export function renderCrossObject(
   ctx: CanvasRenderingContext2D,
-  cross: CrossObject,
+  object: CrossObject,
 ): void {
-  const { l1, l2 } = cross.lines;
-  const { color, lineWidth } = cross.style;
+  if (object.enabled === false) return;
 
-  renderCross(ctx, l1, l2, color, lineWidth);
+  const { style, cross } = object;
+
+  renderCross(ctx, cross, style);
 }

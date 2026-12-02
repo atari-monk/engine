@@ -6,3 +6,8 @@ export interface Stroked {
 export interface Filled {
   color: string;
 }
+
+export interface Style {
+  filled?: Filled;
+  stroked?: Stroked;
+}

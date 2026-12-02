@@ -1,13 +1,13 @@
-import { Filled, Stroked } from "../game-object/styles";
+import { Style } from "../game-object/types/styles";
 import { Rect } from "../math/rect";
 
 export function renderRect(
   ctx: CanvasRenderingContext2D,
   rect: Rect,
-  filled?: Filled,
-  stroked?: Stroked,
+  style: Style = {},
 ): void {
   const { center, size } = rect;
+  const { filled, stroked } = style;
 
   const x = center.x - size.x / 2;
   const y = center.y - size.y / 2;

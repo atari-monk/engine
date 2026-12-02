@@ -5,8 +5,9 @@ import {
   renderCircleObject,
 } from "./circle-object";
 import { RectObject, createRectObject, renderRectObject } from "./rect-object";
+import { GameObject } from "./types/game-object";
 
-export interface ShapePlayer {
+export interface ShapePlayer extends GameObject {
   head: CircleObject;
   body: RectObject;
   leftFoot: RectObject;
@@ -25,46 +26,48 @@ const PLAYER_OFFSETS = {
 export function createShapePlayer(
   position: Vector2D,
   size: Vector2D,
+  enabled = true,
 ): ShapePlayer {
   const leftFoot = createRectObject(
     vector2D(position.x, position.y),
     vector2D(5, 15),
-    { color: "#3b4249" },
-    undefined,
+    { filled: { color: "#3b4249" }, stroked: undefined },
   );
   leftFoot.rect.center.x -= PLAYER_OFFSETS.leftFoot.x;
   leftFoot.rect.center.y += PLAYER_OFFSETS.leftFoot.y;
   const rightFoot = createRectObject(
     vector2D(position.x, position.y),
     vector2D(5, 15),
-    { color: "#3b4249" },
-    undefined,
+    { filled: { color: "#3b4249" }, stroked: undefined },
   );
   rightFoot.rect.center.x += PLAYER_OFFSETS.rightFoot.x;
   rightFoot.rect.center.y += PLAYER_OFFSETS.rightFoot.y;
-  const rightArm = createCircleObject(
-    vector2D(position.x, position.y),
-    4,
-    { color: "#034072" },
-    undefined,
-  );
+  const rightArm = createCircleObject(vector2D(position.x, position.y), 4, {
+    filled: { color: "#034072" },
+    stroked: undefined,
+  });
   rightArm.circle.center.x += PLAYER_OFFSETS.rightArm.x;
   rightArm.circle.center.y += PLAYER_OFFSETS.rightArm.y;
-  const leftArm = createCircleObject(
-    vector2D(position.x, position.y),
-    4,
-    { color: "#034072" },
-    undefined,
-  );
+  const leftArm = createCircleObject(vector2D(position.x, position.y), 4, {
+    filled: { color: "#034072" },
+    stroked: undefined,
+  });
   leftArm.circle.center.x += PLAYER_OFFSETS.leftArm.x;
   leftArm.circle.center.y += PLAYER_OFFSETS.leftArm.y;
   return {
-    head: createCircleObject(position, 5, { color: "gold" }, undefined),
-    body: createRectObject(position, size, { color: "#034072" }, undefined),
+    head: createCircleObject(position, 5, {
+      filled: { color: "gold" },
+      stroked: undefined,
+    }),
+    body: createRectObject(position, size, {
+      filled: { color: "#034072" },
+      stroked: undefined,
+    }),
     leftFoot,
     rightFoot,
     rightArm,
     leftArm,
+    enabled,
   };
 }
 
@@ -72,6 +75,8 @@ export function updateShapePlayer(
   position: Vector2D,
   object: ShapePlayer,
 ): void {
+  if (object.enabled === false) return;
+
   object.leftFoot.rect.center.x = position.x + PLAYER_OFFSETS.leftFoot.x;
   object.leftFoot.rect.center.y = position.y + PLAYER_OFFSETS.leftFoot.y;
 
@@ -91,6 +96,8 @@ export function renderShapePlayer(
   rotation: number,
   object: ShapePlayer,
 ): void {
+  if (object.enabled === false) return;
+
   ctx.save();
 
   ctx.translate(position.x, position.y);
