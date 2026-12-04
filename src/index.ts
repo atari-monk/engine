@@ -28,7 +28,11 @@ export { type Blink } from "./behavior/blink";
 export { createBlink, updateBlink } from "./behavior/blink";
 
 export type { CrossObject } from "./game-object/corss";
-export { createCrossObject, renderCrossObject } from "./game-object/corss";
+export {
+  createCrossObject,
+  updatePlayerCrossObject,
+  renderCrossObject,
+} from "./game-object/corss";
 
 export type { RectObject } from "./game-object/rect-object";
 export { createRectObject, renderRectObject } from "./game-object/rect-object";

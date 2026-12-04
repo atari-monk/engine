@@ -1,10 +1,11 @@
-import { vector2D } from "../math/vector2d";
+import { Vector2D, vector2D } from "../math/vector2d";
 import { line2D } from "../math/line2d";
 import { Rect } from "../math/rect";
 import { renderCross } from "../render/cross";
 import { Stroked } from "./types/styles";
 import { GameObject } from "./types/game-object";
 import { cross, Cross } from "../math/cross";
+import { PlayerObject } from "./player";
 
 export interface CrossObject extends GameObject {
   rect: Rect;
@@ -20,18 +21,44 @@ export function createCrossObject(
   style: Stroked = { lineWidth: 1, color: "yellow" },
   enabled = true,
 ): CrossObject {
-  const { center, size } = rect;
-  const crossData = cross(
-    line2D(vector2D(center.x, -size.y / 2), vector2D(center.x, size.y / 2)),
-    line2D(vector2D(-size.x / 2, center.y), vector2D(size.x / 2, center.y)),
-  );
-
   return {
     rect,
-    cross: crossData,
+    cross: createCrossFromRect(rect),
     style,
     enabled,
   };
+}
+
+function createCrossFromRect(rect: Rect): Cross {
+  const { center, size } = rect;
+
+  return cross(
+    // Vertical line
+    line2D(
+      vector2D(center.x, center.y - size.y / 2),
+      vector2D(center.x, center.y + size.y / 2),
+    ),
+
+    // Horizontal line
+    line2D(
+      vector2D(center.x - size.x / 2, center.y),
+      vector2D(center.x + size.x / 2, center.y),
+    ),
+  );
+}
+
+export function updatePlayerCrossObject(
+  object: CrossObject,
+  player: PlayerObject,
+  offset: Vector2D,
+): void {
+  if (object.enabled === false) return;
+
+  const offsetX = player.flipX ? offset.x : offset.x * -1;
+  object.rect.center.x = player.position.x + offsetX;
+  object.rect.center.y = player.position.y + offset.y;
+
+  object.cross = createCrossFromRect(object.rect);
 }
 
 export function renderCrossObject(
