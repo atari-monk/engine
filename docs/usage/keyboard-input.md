@@ -1,31 +1,3 @@
-# [keyboard-input](code/keyboard-input.md)
-
-- [task](#task)
-- [srs](#srs)
-- [export](#export)
-- [usage](#usage)
-
-## task
-
-- [x] build state and functions for engine keyboard input system
-- [x] handle all keys for a canvas game
-- [x] make it convinient to use in game
-
-## srs
-
-- content
-
-## export
-
-`src/index.ts`
-
-```ts
-export type { KeyboardInput } from "./keyboard-input";
-export { createKeyboardInput } from "./keyboard-input";
-```
-
-## usage
-
 ```ts
 import { createKeyboardInput } from "./keyboard-input";
 
@@ -58,7 +30,3 @@ gameLoop();
 // Cleanup when finished
 // keyboard.dispose();
 ```
-
----
-
-[top](#keyboard-input)

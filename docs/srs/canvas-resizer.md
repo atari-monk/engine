@@ -1,0 +1,3 @@
+- match canvas drawing buffer to display size and device pixel ratio
+- observe canvas size changes and resize automatically
+- notify callback on initial setup and every resize

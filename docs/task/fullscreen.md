@@ -1,0 +1,8 @@
+- [x] create `src/fullscreen.ts`
+- [x] copy code from game project
+- [x] document srs from code
+- [x] document export
+- [x] document usage
+- [x] publish library locally
+- [x] test in game project
+- [x] commit feature

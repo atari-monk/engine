@@ -1,0 +1,5 @@
+- [x] create struct, create, update and render for player game object
+- [x] use math lib
+- [x] use keyboard input
+- [x] use render lib
+- [x] player should be rendered as body from rectangle, circle head, circle boots, rect arms

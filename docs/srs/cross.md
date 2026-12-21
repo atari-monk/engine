@@ -1,0 +1,9 @@
+- implement rendering of a cross from 2 lines
+- `CrossMath` struct with point and size `Vector2D`
+- `CrossLines` struct with l1, l2, calculated
+- `CrossStyle` struct with line width and color
+- `Cross` struct with math, lines and style, combines data
+- `create` with default math and style, calculated lines, returns Cross
+- `render` draws cross lines and style
+- creates cross and renders it
+- uses kartesian coords with 0,0 in screen center

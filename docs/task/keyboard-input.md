@@ -1,0 +1,3 @@
+- [x] build state and functions for engine keyboard input system
+- [x] handle all keys for a canvas game
+- [x] make it convinient to use in game

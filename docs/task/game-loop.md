@@ -1,0 +1,9 @@
+- [x] write srs
+- [x] create `src/game-loop.ts`
+- [x] implement code from srs
+- [x] commit feature
+- [x] publish library locally
+- [x] test in game project
+- [x] document srs
+- [x] document export
+- [x] document usage

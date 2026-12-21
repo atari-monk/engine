@@ -1,0 +1,3 @@
+- [] write sprite animator
+- [] integrate it with image loader and player but make it separate game object like player is
+- [] just using it in the game will provide animation for player (composition)

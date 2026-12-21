@@ -1,0 +1,9 @@
+- [x] create `src/transform.ts`
+- [x] copy code from game project
+- [x] dev doc
+- [x] document srs
+- [x] document export
+- [x] document usage
+- [x] publish library locally
+- [x] test in game project
+- [x] commit feature

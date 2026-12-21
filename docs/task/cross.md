@@ -1,0 +1,7 @@
+- [x] create `src/game-object/cross.ts` and copy code from game project
+- [x] document srs from code
+- [x] create and document export
+- [x] document usage
+- [x] publish library locally
+- [x] test in game project
+- [x] commit feature

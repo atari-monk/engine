@@ -1,38 +1,3 @@
-# [player](code/player.md)
-
-- [task](#task)
-- [srs](#srs)
-- [export](#export)
-- [usage](#usage)
-
-## task
-
-- [x] create struct, create, update and render for player game object
-- [x] use math lib
-- [x] use keyboard input
-- [x] use render lib
-- [x] player should be rendered as body from rectangle, circle head, circle boots, rect arms
-
-## srs
-
-- content
-
-## export
-
-`src/index.ts`
-
-```ts
-export type { PlayerObject, PlayerStyle } from "./game-object/player";
-
-export {
-  createPlayerObject,
-  updatePlayerObject,
-  renderPlayerObject,
-} from "./game-object/player";
-```
-
-## usage
-
 ```ts
 import {
   createPlayerObject,
@@ -68,7 +33,3 @@ function update(time: number) {
 
 requestAnimationFrame(update);
 ```
-
----
-
-[top](#player)

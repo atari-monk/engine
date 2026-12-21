@@ -1,0 +1,8 @@
+- [] use only browser typescript
+- [] resource loader to prepare data for sprite animation
+- [] loads images to produce sprite data
+- [] images are in src/assets/player
+- [] 4 pngs for walking
+- [] return data that can be used by any module
+- [] use only structs and functions (function keyword)
+- [] take image paths as parameter

@@ -1,40 +1,3 @@
-# [sprite-animator](code/sprite-animator.md)
-
-- [task](#task)
-- [srs](#srs)
-- [export](#export)
-- [usage](#usage)
-
-## task
-
-- [] write sprite animator
-- [] integrate it with image loader and player but make it separate game object like player is
-- [] just using it in the game will provide animation for player (composition)
-
-## srs
-
-- content
-
-## export
-
-`src/index.ts`
-
-```ts
-export type { SpriteAnimator } from "./game-object/sprite-animator";
-
-export {
-  createSpriteAnimator,
-  playSpriteAnimation,
-  pauseSpriteAnimation,
-  resetSpriteAnimation,
-  updateSpriteAnimation,
-  getCurrentSpriteFrame,
-  renderSpriteAnimation,
-} from "./game-object/sprite-animator";
-```
-
-## usage
-
 ```ts
 import {
   createSpriteAnimator,
@@ -82,7 +45,3 @@ playSpriteAnimation(animator);
 pauseSpriteAnimation(animator);
 resetSpriteAnimation(animator);
 ```
-
----
-
-[top](#sprite-animator)

@@ -1,0 +1,6 @@
+- `applyCartesianTransform(ctx, worldWidth, worldHeight)` sets the canvas 2D context transform
+- converts screen space to Cartesian space: y-axis flipped (positive y is up)
+- origin moves from top-left to screen center
+- game objects are in Cartesian coordinates in a world of `worldWidth` × `worldHeight`, with zero at screen center
+- world is scaled uniformly to fit the canvas (fit-to-canvas, aspect ratio preserved, based on the smaller of width/height ratios)
+- transform applies to the context, affecting all subsequent drawing

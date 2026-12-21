@@ -1,0 +1,8 @@
+- [x] create dev doc
+- [x] create `src/math/line2d.ts`
+- [x] document srs
+- [x] create and document export
+- [x] document usage
+- [x] publish library locally
+- [x] test in game project
+- [x] commit feature

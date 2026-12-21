@@ -1,0 +1,2 @@
+- allow entering fullscreen mode for an html element
+- report success or failure with an error message
