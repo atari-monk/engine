@@ -1,7 +1,9 @@
 # index
 
 - [export](export.md)
+- [index](index.md)
 - [notes](notes.md)
+- [project-context](project-context.md)
 
 ## srs
 
