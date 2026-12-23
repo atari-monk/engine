@@ -1,0 +1,36 @@
+{
+  "contexts": [
+    {
+      "name": "current_engine_source",
+      "description": "Current Engine Source",
+      "files": [
+        "/home/atari-monk/atari-monk/project/engine/src/behavior/blink.ts",
+        "/home/atari-monk/atari-monk/project/engine/src/game-object/types/game-object.ts",
+        "/home/atari-monk/atari-monk/project/engine/src/game-object/types/styles.ts",
+        "/home/atari-monk/atari-monk/project/engine/src/game-object/circle-object.ts",
+        "/home/atari-monk/atari-monk/project/engine/src/game-object/corss.ts",
+        "/home/atari-monk/atari-monk/project/engine/src/game-object/player.ts",
+        "/home/atari-monk/atari-monk/project/engine/src/game-object/rect-object.ts",
+        "/home/atari-monk/atari-monk/project/engine/src/game-object/shape-player.ts",
+        "/home/atari-monk/atari-monk/project/engine/src/game-object/sprite-animator.ts",
+        "/home/atari-monk/atari-monk/project/engine/src/math/circle.ts",
+        "/home/atari-monk/atari-monk/project/engine/src/math/cross.ts",
+        "/home/atari-monk/atari-monk/project/engine/src/math/line2d.ts",
+        "/home/atari-monk/atari-monk/project/engine/src/math/rect.ts",
+        "/home/atari-monk/atari-monk/project/engine/src/math/vector2d.ts",
+        "/home/atari-monk/atari-monk/project/engine/src/render/circle.ts",
+        "/home/atari-monk/atari-monk/project/engine/src/render/cross.ts",
+        "/home/atari-monk/atari-monk/project/engine/src/render/rect.ts",
+        "/home/atari-monk/atari-monk/project/engine/src/canvas-resizer.ts",
+        "/home/atari-monk/atari-monk/project/engine/src/fullscreen.ts",
+        "/home/atari-monk/atari-monk/project/engine/src/game-elements.ts",
+        "/home/atari-monk/atari-monk/project/engine/src/game-loop.ts",
+        "/home/atari-monk/atari-monk/project/engine/src/image-loader.ts",
+        "/home/atari-monk/atari-monk/project/engine/src/index.ts",
+        "/home/atari-monk/atari-monk/project/engine/src/keyboard-input.ts",
+        "/home/atari-monk/atari-monk/project/engine/src/press-start.ts",
+        "/home/atari-monk/atari-monk/project/engine/src/transform.ts"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "output": "/home/atari-monk/atari-monk/project/engine/prompt/prompt.md",
+  "active": "project_context_architect",
+  "prompts": [
+    {
+      "name": "project_context_architect",
+      "sections": [
+        {
+          "level": "#",
+          "title": "Task",
+          "block": false,
+          "path": false,
+          "files": [
+            "/home/atari-monk/atari-monk/project/prompts/content/factory/project-context-architect.md"
+          ]
+        },
+        {
+          "level": "#",
+          "title": "Current Engine Source",
+          "block": true,
+          "path": true,
+          "context": "current_engine_source"
+        }
+      ]
+    }
+  ]
+}
