@@ -70,8 +70,13 @@ export function updatePlayerObject(
     }
   }
 
-  object.velocity.x = direction.x * object.speed;
-  object.velocity.y = direction.y * object.speed;
+  const controlPressed =
+    keyboard.isPressed("ControlLeft") || keyboard.isPressed("ControlRight");
+
+  const speed = controlPressed && object.walking ? 5 : object.speed;
+
+  object.velocity.x = direction.x * speed;
+  object.velocity.y = direction.y * speed;
 
   object.position.x += object.velocity.x * deltaTime;
   object.position.y += object.velocity.y * deltaTime;
